@@ -1025,7 +1025,6 @@ html:not(.gs) .rv:not(.in){translate:0 30px}
 function verbenInit(){
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var G = window.gsap && window.ScrollTrigger ? window.gsap : null;
-  var AD = !!document.getElementById('platform');
   if(G){ try{ G.registerPlugin(ScrollTrigger); window.SplitText && G.registerPlugin(SplitText); window.MotionPathPlugin && G.registerPlugin(MotionPathPlugin); }catch(e){ G = null; } }
   if(G){ document.documentElement.classList.add('gs'); ScrollTrigger.config({ignoreMobileResize:true}); }
   var MP = G && window.MotionPathPlugin, ST = G && window.SplitText, A = G && !reduce;
@@ -1512,41 +1511,13 @@ function verbenInit(){
   function done(){
     var s = res.filter(Boolean).length;
     var msg = s===6 ? 'Шесть из шести. Бабушка на остановке тобой гордится.' : s>=4 ? 'Почти. Перечитай три чита про падеж. Там все и спотыкаются.' : 'Нормально. Я на остановке был хуже. Пролистай шпаргалку и попробуй ещё раз.';
-    var link = AD ? '<a class="btn wout" href="#platform">Ещё 300+ тем</a>' : '<a class="btn wout" href="#cheat">Шпаргалка</a>';
+    var link = '<a class="btn wout" href="#cheat">Шпаргалка</a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">' + s + '/6 <svg class="ic"><use href="#i-trophy"/></svg></div><p class="qq" style="margin-top:8px">' + msg + '</p>' +
       '<div class="row"><button type="button" class="btn" id="again"><svg class="ic"><use href="#i-repeat"/></svg> Ещё раз</button>' + link + '</div></div>';
     $('#again').onclick = function(){ qi = 0; res = []; drawQ(); };
     if(A){ G.from('.qres .score', {scale:.3, rotation:-20, duration:1, ease:'elastic.out(1,.4)'}); confetti(s*8); }
   }
   drawQ();
-
-  /* ---------- ad: platform tabs ---------- */
-  (function(){
-    var tabs = $$('#pTabs .tab'); if(!tabs.length) return;
-    var T = [
-      ['Notion','Вся платформа живёт в Notion. Скачал приложение, и гайды открываются даже в метро без связи.',['Грамматика, лексика, слова, дорожная карта','Таймер фокуса и заметки на главной','Работает офлайн на телефоне и ноутбуке']],
-      ['Gemini-гайды','Гайды-приложения под экзаменационные темы B1–C1. Как этот, только про лексику.',['20+ слов и 15 фраз с МФА и озвучкой','Текст с переводом по клику на предложение','Три диалога и ИИ-собеседник в образе']],
-      ['Новелла','Рабочий день на немецком. Выбираешь реплики, Stella реагирует. Можно ошибаться: никто не видит.',['Сценарии с работы и из жизни','Каждая реплика с озвучкой','Словарь рядом, если застрял']],
-      ['Гайд + практика','Сначала объяснение, потом сразу практика. Не через неделю, а в том же окне.',['Объяснение как на канале','Видео и упражнения','Свои ответы с подробным разбором']],
-      ['Интерактив','Гайды с анимацией и озвучкой. Как этот, про 50 глаголов. Только их больше трёхсот.',['Анимации вместо таблиц','Квиз в конце каждой темы','Немецкая озвучка по клику']],
-      ['Телефон','Пять минут в очереди это уже один гайд. Вся платформа открывается в приложении Notion.',['Гайды, слова и трекеры в одном приложении','Работает офлайн, без связи в метро','Удобно одной рукой']]
-    ];
-    var medias = $$('.pt-media');
-    function set(i){
-      tabs.forEach(function(t,k){ t.setAttribute('aria-pressed', k===i); });
-      $('#ptTitle').innerHTML = '<svg class="ic"><use href="#i-sparkles"/></svg><span>' + T[i][0] + '</span>';
-      $('#ptText').textContent = T[i][1];
-      $('#ptList').innerHTML = T[i][2].map(function(x){ return '<li><svg class="ic"><use href="#i-circle-check"/></svg><span>' + x + '</span></li>'; }).join('');
-      medias.forEach(function(m){ var on = +m.dataset.m === i; m.hidden = !on; var v = $('video', m); if(!v) return; if(on){ if(v.dataset.poster && !v.poster) v.poster = v.dataset.poster; v.preload = 'auto'; var p = v.play(); p && p.catch(function(){}); } else { try{ v.pause(); }catch(e){} } });
-      if(A){ G.fromTo('.pt-left', {x:-12}, {x:0, duration:.4, ease:'power2.out'}); G.fromTo(medias[i], {scale:.94, rotation:-1.5}, {scale:1, rotation:0, duration:.6, ease:'back.out(2)'}); }
-    }
-    tabs.forEach(function(t,i){ t.onclick = function(){ set(i); }; });
-    set(0);
-  })();
-  (function(){
-    var sh = $('#shots'); if(!sh) return;
-    $$('[data-sh]').forEach(function(b){ b.onclick = function(){ var c = $('.shot', sh); sh.scrollBy({left:(+b.dataset.sh) * (c.offsetWidth + 12), behavior:'smooth'}); }; });
-  })();
 
   /* ---------- videos ---------- */
   var pio = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ var v = en.target; if(v.dataset.poster && !v.poster) v.poster = v.dataset.poster; pio.unobserve(v); } }); }, {rootMargin:'900px 0px'}) : null;
