@@ -133,9 +133,8 @@ b{font-weight:800}
 .tag.gb{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
 .tab{text-decoration:none;border:0;border-radius:999px;padding:9px 15px;background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue);font:700 var(--fs-xs)/1 var(--body);white-space:nowrap;transition:background .2s,color .2s}
 .tab[aria-pressed="true"]{background:var(--blue);color:#fff}
-.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px;margin:0 calc(-1 * var(--gut));padding-left:var(--gut);padding-right:var(--gut)}
-.tabs::-webkit-scrollbar{display:none}
-.tabs.ctr>:first-child{margin-left:auto}.tabs.ctr>:last-child{margin-right:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}
+.tabs.ctr{justify-content:center}
 .say{width:36px;height:36px;border-radius:50%;border:0;background:var(--blue-l);color:var(--blue);display:inline-grid;place-items:center;flex:none;transition:background .2s,color .2s,scale .2s}
 .say svg{width:17px;height:17px}
 .say:hover{background:var(--blue);color:#fff}
@@ -215,9 +214,10 @@ section.tight{padding-top:20px}
 }
 
 /* ---------- route (tab pills) ---------- */
-.route{padding:8px 0 0;position:sticky;top:58px;z-index:40;background:linear-gradient(var(--bg) 70%, rgba(245,248,255,0))}
+.route{padding:8px 0 0;position:relative;z-index:40;background:linear-gradient(var(--bg) 70%, rgba(245,248,255,0))}
 .route .tabs{padding-top:8px;padding-bottom:12px}
 .route .tab{font-size:var(--fs-xs);padding:8px 13px}
+@media (min-width:900px){.route{position:sticky;top:58px}.route .tabs{gap:6px}.route .tab{padding:8px 10px}}
 
 /* ---------- story collage ---------- */
 .story{display:grid;gap:22px}
